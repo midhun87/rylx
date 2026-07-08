@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>RYLX - Custom URL Shortener & Link Management Platform</title>
+    <meta name="title" content="RYLX - Custom URL Shortener & Link Management Platform">
+    <meta name="description" content="Transform ordinary URLs into powerful assets with RYLX. Create custom short links, track real-time analytics, and route traffic intelligently with ultra-low latency.">
+    <meta name="keywords" content="URL shortener, link management, custom domains, link tracking, click analytics, branded links, URL redirect, RYLX, Xeta Tech Solutions">
+    <meta name="author" content="Xeta Tech Solutions">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rylx.in/">
+    <meta property="og:title" content="RYLX - Custom URL Shortener & Link Management Platform">
+    <meta property="og:description" content="Transform ordinary URLs into powerful assets with RYLX. Create custom short links, track real-time analytics, and route traffic intelligently.">
+    <meta property="og:image" content="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png">
+    <meta property="og:site_name" content="RYLX">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://rylx.in/">
+    <meta property="twitter:title" content="RYLX - Custom URL Shortener & Link Management Platform">
+    <meta property="twitter:description" content="Transform ordinary URLs into powerful assets with RYLX. Create custom short links, track real-time analytics, and route traffic intelligently.">
+    <meta property="twitter:image" content="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png">
+
+    <link rel="canonical" href="https://rylx.in/">
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png">
+    
+    <!-- Google Fonts: Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- GSAP for Professional Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        rylx: {
+                            bg: '#FAFAFA',       // Light off-white
+                            surface: '#FFFFFF',  // Pure white for cards
+                            textMain: '#0F172A', // Slate 900 for high contrast text
+                            textSub: '#64748B',  // Slate 500 for secondary text
+                            purple: '#6610F2',
+                            blue: '#0D6EFD',
+                            cyan: '#0DCAF0',
+                            border: '#E2E8F0'    // Slate 200
+                        }
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 40px -15px rgba(0,0,0,0.05)',
+                        'floating': '0 30px 60px -20px rgba(13, 110, 253, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --color-purple: #6610F2;
+            --color-blue: #0D6EFD;
+        }
+
+        body {
+            background-color: #FAFAFA;
+            color: #0F172A;
+            overflow-x: hidden;
+            -ms-overflow-style: none;  
+            scrollbar-width: none;  
+        }
+        body::-webkit-scrollbar { display: none; }
+
+        /* Modern Abstract Background (Replacing dark particles) */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background-color: #FAFAFA;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,0) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,0) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,0) 0, transparent 50%);
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: moveBlobs 20s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            top: -10%; left: -10%;
+            width: 50vw; height: 50vw;
+            background: linear-gradient(to right, #e0c3fc 0%, #8ec5fc 100%);
+        }
+
+        .blob-2 {
+            bottom: -20%; right: -10%;
+            width: 60vw; height: 60vw;
+            background: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+            animation-delay: -10s;
+            animation-direction: alternate-reverse;
+        }
+
+        @keyframes moveBlobs {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(10%, 10%) scale(1.1); }
+        }
+
+        /* Subtle Grid Overlay */
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+        }
+
+        /* Advanced Typography */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--color-purple), var(--color-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shineLight 6s linear infinite;
+        }
+
+        @keyframes shineLight {
+            to { background-position: 200% center; }
+        }
+
+        /* Premium Input Field Styling */
+        .input-wrapper {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--color-blue);
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Interactive Button */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-purple), var(--color-blue));
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, var(--color-blue), var(--color-purple));
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .btn-primary:hover::before { opacity: 1; }
+        .btn-primary:hover {
+            box-shadow: 0 10px 20px -5px rgba(13, 110, 253, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Feature Cards */
+        .feature-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            border-color: rgba(13, 110, 253, 0.2);
+        }
+
+        .icon-box {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .icon-box {
+            transform: scale(1.1) rotate(5deg);
+        }
+    </style>
+</head>
+<body class="selection:bg-rylx-blue/20 selection:text-rylx-blue flex flex-col min-h-screen">
+
+    <!-- Light Abstract Background -->
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    <div class="grid-overlay"></div>
+
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-lg border-b border-gray-100" id="navbar">
+        <div class="container mx-auto px-6 py-4 relative flex justify-between items-center">
+            <div class="gsap-logo">
+                <img src="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png" alt="RYLX Logo" class="h-10 md:h-12 w-auto object-contain">
+            </div>
+            
+            <div class="flex items-center gap-6 gsap-nav">
+                <a href="#features" class="text-sm font-semibold text-rylx-textSub hover:text-rylx-textMain transition-colors hidden md:block tracking-wide">Features</a>
+                <div class="relative group">
+                    <span class="flex items-center gap-2 px-5 py-2 bg-gray-50 border border-gray-200 rounded-full text-xs font-bold text-gray-700 tracking-widest uppercase shadow-sm">
+                        <span class="relative flex h-2.5 w-2.5">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rylx-blue opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rylx-blue"></span>
+                        </span>
+                        Launching Soon
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow relative z-10 pt-32 pb-20">
+        
+        <!-- Hero Section -->
+        <section class="container mx-auto px-6 min-h-[75vh] flex flex-col items-center justify-center text-center relative">
+            
+            <!-- Floating Badge -->
+            <div class="gsap-hero-badge inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white border border-gray-200 mb-8 shadow-sm">
+                <span class="bg-blue-50 text-rylx-blue text-xs font-bold px-2 py-1 rounded-md uppercase tracking-wider">New</span>
+                <span class="text-sm font-medium text-rylx-textSub">Redefining link management</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="gsap-hero-title text-5xl md:text-7xl lg:text-[5.5rem] font-extrabold mb-6 tracking-tight leading-[1.1] max-w-5xl mx-auto text-rylx-textMain">
+                Redirect Your Link <br/>
+                <span class="text-gradient inline-block mt-2">Intelligently.</span>
+            </h1>
+            
+            <p class="gsap-hero-subtitle text-lg md:text-xl text-rylx-textSub max-w-2xl mx-auto mb-12 font-normal leading-relaxed">
+                Transform ordinary URLs into powerful assets. RYLX provides custom domains, ultra-low latency redirection, and deep analytical insights for modern teams.
+            </p>
+
+            <!-- Fixed Interactive Waitlist Form Area -->
+            <div class="gsap-hero-form w-full max-w-xl mx-auto relative z-20">
+                <form id="waitlist-form" class="relative group w-full">
+                    <div class="input-wrapper relative rounded-2xl p-2 flex flex-col sm:flex-row gap-2">
+                        <div class="relative flex-grow flex items-center">
+                            <i class="fa-regular fa-envelope absolute left-4 text-gray-400 text-lg"></i>
+                            <input 
+                                type="email" 
+                                id="email-input"
+                                placeholder="Enter your work email" 
+                                required
+                                class="w-full bg-transparent border-none text-rylx-textMain px-12 py-4 focus:outline-none placeholder-gray-400 rounded-xl text-lg font-medium"
+                            >
+                        </div>
+                        <button type="submit" class="btn-primary text-white font-bold py-4 px-8 rounded-xl flex items-center justify-center gap-3 whitespace-nowrap text-lg">
+                            Get Early Access <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Success State Container (Hidden initially) -->
+                <div id="success-state" class="hidden absolute top-0 left-0 w-full h-full">
+                    <div class="w-full h-full rounded-2xl bg-green-50 border border-green-200 flex items-center justify-center gap-3 text-green-700 shadow-sm">
+                        <i class="fa-solid fa-circle-check text-2xl text-green-500"></i>
+                        <span class="text-lg font-semibold">Access granted to waitlist. We'll be in touch.</span>
+                    </div>
+                </div>
+
+                <!-- Fixed Trust Markers (Moved below form with clear spacing) -->
+                <div class="flex items-center justify-center gap-8 mt-8 text-sm font-medium text-rylx-textSub">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-lg"></i> No credit card</span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-lg"></i> Cancel anytime</span>
+                </div>
+            </div>
+            
+            <!-- Clean Scroll Indicator -->
+            <div class="gsap-scroll-indicator absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-gray-400">
+                <span class="text-xs uppercase tracking-[0.2em] font-bold">Discover</span>
+                <i class="fa-solid fa-chevron-down animate-bounce text-sm"></i>
+            </div>
+        </section>
+
+        <!-- Features Showcase -->
+        <section id="features" class="container mx-auto px-6 py-24 relative z-10">
+            
+            <div class="text-center mb-16 gsap-feature-header">
+                <h2 class="text-3xl md:text-5xl font-extrabold mb-4 text-rylx-textMain">Engineered for <span class="text-gradient">Performance</span></h2>
+                <p class="text-rylx-textSub text-lg max-w-2xl mx-auto">Everything you need to manage, track, and optimize your links in one unified, high-speed platform.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                
+                <!-- Feature 1 -->
+                <div class="feature-card rounded-3xl p-8 gsap-feature-card">
+                    <div class="icon-box w-16 h-16 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-link text-3xl text-rylx-purple"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-rylx-textMain">Custom Routing</h3>
+                    <p class="text-rylx-textSub leading-relaxed">Create branded links that build trust. Utilize custom domains and precise slug management to maintain brand consistency across all your channels.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card rounded-3xl p-8 gsap-feature-card">
+                    <div class="icon-box w-16 h-16 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-chart-pie text-3xl text-rylx-blue"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-rylx-textMain">Deep Analytics</h3>
+                    <p class="text-rylx-textSub leading-relaxed">Understand your audience. Track clicks in real-time, monitor geographic data, device types, and referrers through our intuitive dashboard.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card rounded-3xl p-8 gsap-feature-card">
+                    <div class="icon-box w-16 h-16 rounded-2xl bg-cyan-50 border border-cyan-100 flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-bolt text-3xl text-rylx-cyan"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-rylx-textMain">Edge Velocity</h3>
+                    <p class="text-rylx-textSub leading-relaxed">Deployed on a global edge network. Your redirects happen at the node closest to the user, ensuring near-instantaneous routing with zero latency.</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-white relative z-10 mt-auto">
+        <div class="container mx-auto px-6 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                
+                <div class="flex flex-col items-center md:items-start gap-2">
+                    <img src="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png" alt="RYLX Logo" class="h-7 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+                    <p class="text-gray-400 text-sm font-medium">© <span id="year"></span> RYLX.in. All rights reserved.</p>
+                </div>
+
+                <div class="flex items-center gap-4 text-gray-500 text-sm bg-gray-50 px-4 py-2 rounded-full border border-gray-100">
+                    <span class="uppercase tracking-widest font-bold text-[10px] text-gray-400">A Product By</span>
+                    <!-- Xeta Logo - Professional integration for light theme -->
+                    <a href="#" class="block hover:opacity-80 transition-opacity duration-300" target="_blank" rel="noopener noreferrer">
+                        <!-- Removed invert filter to show dark Xeta logo on light background -->
+                        <img src="https://res.cloudinary.com/dpz44zf0z/image/upload/v1760704788/XETA_SOLUTIONS_LOGO_bcsbwh.png" alt="Xeta Tech Solutions" class="h-5 w-auto">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Update Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Initial Load Timeline
+        const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+
+        tl.fromTo(".gsap-logo", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 })
+          .fromTo(".gsap-nav", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.6")
+          .fromTo(".gsap-hero-badge", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.4")
+          .fromTo(".gsap-hero-title", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, "-=0.6")
+          .fromTo(".gsap-hero-subtitle", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.7")
+          .fromTo(".gsap-hero-form", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.7")
+          .fromTo(".gsap-scroll-indicator", { opacity: 0 }, { opacity: 1, duration: 1, delay: 0.5 });
+
+        // Scroll Animations for Features
+        gsap.fromTo(".gsap-feature-header", 
+            { y: 40, opacity: 0 },
+            {
+                y: 0, opacity: 1, duration: 1, 
+                scrollTrigger: { trigger: "#features", start: "top 80%" }
+            }
+        );
+
+        gsap.fromTo(".gsap-feature-card", 
+            { y: 50, opacity: 0 },
+            {
+                y: 0, opacity: 1, duration: 0.8, stagger: 0.15,
+                scrollTrigger: { trigger: ".gsap-feature-header", start: "top 60%" }
+            }
+        );
+
+        // Form Submission Logic
+        document.getElementById('waitlist-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('email-input');
+            const email = emailInput.value;
+            const form = this;
+            const successState = document.getElementById('success-state');
+
+            if(email) {
+                const submitBtn = form.querySelector('button');
+                submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-xl"></i>';
+                submitBtn.disabled = true;
+
+                // Simulate API Call
+                setTimeout(() => {
+                    gsap.to(form, {
+                        opacity: 0, scale: 0.95, duration: 0.3, 
+                        onComplete: () => {
+                            form.style.visibility = 'hidden';
+                            successState.classList.remove('hidden');
+                            gsap.fromTo(successState, 
+                                { opacity: 0, scale: 0.95 }, 
+                                { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" }
+                            );
+                        }
+                    });
+                }, 1200);
+            }
+        });
+    </script>
+</body>
+</html>
