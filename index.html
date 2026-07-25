@@ -3,442 +3,754 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RYLX | Shorten. Share. Analyze. - A Product of Xeta Tech Solutions</title>
     
-    <!-- Primary SEO Meta Tags -->
-    <title>RYLX - Custom URL Shortener & Link Management Platform</title>
-    <meta name="title" content="RYLX - Custom URL Shortener & Link Management Platform">
-    <meta name="description" content="Transform ordinary URLs into powerful assets with RYLX. Create custom short links, track real-time analytics, and route traffic intelligently with ultra-low latency.">
-    <meta name="keywords" content="URL shortener, link management, custom domains, link tracking, click analytics, branded links, URL redirect, RYLX, Xeta Tech Solutions">
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="RYLX (Redirect Your Link With Xeta) is a powerful, ad-free URL shortener by Xeta Tech Solutions. Customize links, track real-time analytics, and grow your audience seamlessly.">
+    <meta name="keywords" content="URL shortener, link management, custom URL, link analytics, RYLX, Xeta Tech Solutions, free URL shortener, ad-free shortener, track clicks">
     <meta name="author" content="Xeta Tech Solutions">
     <meta name="robots" content="index, follow">
-    <meta name="language" content="English">
     
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://rylx.in/">
-    <meta property="og:title" content="RYLX - Custom URL Shortener & Link Management Platform">
-    <meta property="og:description" content="Transform ordinary URLs into powerful assets with RYLX. Create custom short links, track real-time analytics, and route traffic intelligently.">
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="RYLX - The Future of Link Management by Xeta">
+    <meta property="og:description" content="Shorten long links instantly, track real-time analytics, and customize your URLs with RYLX. A premium, ad-free experience. Launching soon!">
     <meta property="og:image" content="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png">
-    <meta property="og:site_name" content="RYLX">
+    <meta property="og:url" content="https://rylx.in">
+    <meta property="og:type" content="website">
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://rylx.in/">
-    <meta property="twitter:title" content="RYLX - Custom URL Shortener & Link Management Platform">
-    <meta property="twitter:description" content="Transform ordinary URLs into powerful assets with RYLX. Create custom short links, track real-time analytics, and route traffic intelligently.">
-    <meta property="twitter:image" content="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png">
-
-    <link rel="canonical" href="https://rylx.in/">
-    <link rel="icon" type="image/png" href="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png">
-    
-    <!-- Google Fonts: Space Grotesk -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons for modern iconography -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- GSAP for Professional Animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-    <!-- Custom Tailwind Config -->
+    <!-- Tailwind Config for Custom Colors/Fonts -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
                     },
                     colors: {
-                        rylx: {
-                            bg: '#FAFAFA',       // Light off-white
-                            surface: '#FFFFFF',  // Pure white for cards
-                            textMain: '#0F172A', // Slate 900 for high contrast text
-                            textSub: '#64748B',  // Slate 500 for secondary text
-                            purple: '#6610F2',
-                            blue: '#0D6EFD',
-                            cyan: '#0DCAF0',
-                            border: '#E2E8F0'    // Slate 200
+                        brand: {
+                            blue: '#1a56db',
+                            dark: '#0f172a',
+                            light: '#f8fafc',
+                            accent: '#8b5cf6',
+                            xeta: '#0052cc' // Approximating Xeta logo color
                         }
                     },
-                    boxShadow: {
-                        'premium': '0 20px 40px -15px rgba(0,0,0,0.05)',
-                        'floating': '0 30px 60px -20px rgba(13, 110, 253, 0.15)',
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
                     }
                 }
             }
         }
     </script>
 
+    <!-- Custom CSS for specialized effects not easily done with utility classes -->
     <style>
-        :root {
-            --color-purple: #6610F2;
-            --color-blue: #0D6EFD;
-        }
-
         body {
-            background-color: #FAFAFA;
-            color: #0F172A;
+            background-color: #f8fafc;
+            color: #0f172a;
             overflow-x: hidden;
-            -ms-overflow-style: none;  
-            scrollbar-width: none;  
-        }
-        body::-webkit-scrollbar { display: none; }
-
-        /* Modern Abstract Background (Replacing dark particles) */
-        .bg-mesh {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            z-index: -1;
-            background-color: #FAFAFA;
-            background-image: 
-                radial-gradient(at 0% 0%, hsla(253,16%,7%,0) 0, transparent 50%), 
-                radial-gradient(at 50% 0%, hsla(225,39%,30%,0) 0, transparent 50%), 
-                radial-gradient(at 100% 0%, hsla(339,49%,30%,0) 0, transparent 50%);
-            overflow: hidden;
         }
 
-        .blob {
-            position: absolute;
-            filter: blur(80px);
-            opacity: 0.4;
-            animation: moveBlobs 20s infinite alternate ease-in-out;
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
         }
 
-        .blob-1 {
-            top: -10%; left: -10%;
-            width: 50vw; height: 50vw;
-            background: linear-gradient(to right, #e0c3fc 0%, #8ec5fc 100%);
-        }
-
-        .blob-2 {
-            bottom: -20%; right: -10%;
-            width: 60vw; height: 60vw;
-            background: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
-            animation-delay: -10s;
-            animation-direction: alternate-reverse;
-        }
-
-        @keyframes moveBlobs {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(10%, 10%) scale(1.1); }
-        }
-
-        /* Subtle Grid Overlay */
-        .grid-overlay {
-            position: fixed;
-            inset: 0;
-            background-image: 
-                linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+        /* Dynamic background grid effect */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(26, 86, 219, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(26, 86, 219, 0.05) 1px, transparent 1px);
             background-size: 40px 40px;
+            position: absolute;
+            inset: 0;
             z-index: -1;
-            mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
-            -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);
         }
 
-        /* Advanced Typography */
+        /* Gradient text utility */
         .text-gradient {
-            background: linear-gradient(135deg, var(--color-purple), var(--color-blue));
+            background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-size: 200% auto;
-            animation: shineLight 6s linear infinite;
-        }
-
-        @keyframes shineLight {
-            to { background-position: 200% center; }
-        }
-
-        /* Premium Input Field Styling */
-        .input-wrapper {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-            transition: all 0.3s ease;
-        }
-
-        .input-wrapper:focus-within {
-            border-color: var(--color-blue);
-            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            transform: translateY(-1px);
-        }
-
-        /* Interactive Button */
-        .btn-primary {
-            background: linear-gradient(135deg, var(--color-purple), var(--color-blue));
-            position: relative;
-            z-index: 1;
-            overflow: hidden;
-            transition: all 0.3s ease;
+            background-image: linear-gradient(135deg, #1a56db 0%, #8b5cf6 100%);
         }
         
-        .btn-primary::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(135deg, var(--color-blue), var(--color-purple));
-            z-index: -1;
-            transition: opacity 0.3s ease;
-            opacity: 0;
+        .text-gradient-xeta {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(90deg, #0052cc, #1a56db);
         }
 
-        .btn-primary:hover::before { opacity: 1; }
-        .btn-primary:hover {
-            box-shadow: 0 10px 20px -5px rgba(13, 110, 253, 0.4);
-            transform: translateY(-2px);
-        }
-
-        /* Feature Cards */
-        .feature-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        /* Waitlist input focus glow */
+        .waitlist-input:focus {
+            box-shadow: 0 0 0 4px rgba(26, 86, 219, 0.15);
         }
         
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
-            border-color: rgba(13, 110, 253, 0.2);
-        }
-
-        .icon-box {
-            position: relative;
-            transition: all 0.3s ease;
-        }
+        /* Staggered animation delays */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
         
-        .feature-card:hover .icon-box {
-            transform: scale(1.1) rotate(5deg);
+        /* Mockup specific styles */
+        .mockup-shadow {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0,0,0,0.02);
         }
     </style>
 </head>
-<body class="selection:bg-rylx-blue/20 selection:text-rylx-blue flex flex-col min-h-screen">
+<body class="antialiased relative min-h-screen flex flex-col font-sans">
 
-    <!-- Light Abstract Background -->
-    <div class="bg-mesh">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
+    <!-- Background decorative elements -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="bg-grid-pattern"></div>
+        <!-- Animated Blobs -->
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-brand-blue rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-brand-accent rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-blue-300 rounded-full mix-blend-multiply filter blur-[128px] opacity-20 animate-blob animation-delay-4000"></div>
     </div>
-    <div class="grid-overlay"></div>
 
-    <!-- Header -->
-    <header class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-lg border-b border-gray-100" id="navbar">
-        <div class="container mx-auto px-6 py-4 relative flex justify-between items-center">
-            <div class="gsap-logo">
-                <img src="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png" alt="RYLX Logo" class="h-10 md:h-12 w-auto object-contain">
-            </div>
-            
-            <div class="flex items-center gap-6 gsap-nav">
-                <a href="#features" class="text-sm font-semibold text-rylx-textSub hover:text-rylx-textMain transition-colors hidden md:block tracking-wide">Features</a>
-                <div class="relative group">
-                    <span class="flex items-center gap-2 px-5 py-2 bg-gray-50 border border-gray-200 rounded-full text-xs font-bold text-gray-700 tracking-widest uppercase shadow-sm">
-                        <span class="relative flex h-2.5 w-2.5">
-                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rylx-blue opacity-75"></span>
-                          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rylx-blue"></span>
-                        </span>
-                        Launching Soon
-                    </span>
+    <!-- Navigation / Header -->
+    <nav class="fixed top-0 w-full z-50 glass shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- RYLX Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer group" onclick="window.scrollTo(0,0)">
+                    <img src="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png" alt="RYLX Logo" class="h-10 w-auto sm:h-12 drop-shadow-sm transition-transform group-hover:scale-105">
+                </div>
+                
+                <!-- Xeta Connection (Desktop) -->
+                <div class="hidden md:flex items-center space-x-3 text-sm font-medium text-slate-600 border-l border-slate-200 pl-6 ml-6">
+                    <span class="tracking-wide text-xs uppercase text-slate-400">A Product Of</span>
+                    <a href="https://www.linkedin.com/company/xetatechsolutions" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-all hover:scale-105">
+                        <img src="https://res.cloudinary.com/dpz44zf0z/image/upload/v1760704788/XETA_SOLUTIONS_LOGO_bcsbwh.png" alt="Xeta Tech Solutions" class="h-8 w-auto">
+                    </a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="flex items-center">
+                    <a href="#join-waitlist" class="inline-flex items-center justify-center px-6 py-2.5 border border-transparent text-sm font-semibold rounded-full text-white bg-brand-blue hover:bg-blue-700 hover:shadow-lg hover:shadow-brand-blue/30 transition-all duration-300 transform hover:-translate-y-0.5">
+                        Get Early Access
+                    </a>
                 </div>
             </div>
         </div>
-    </header>
+    </nav>
 
-    <!-- Main Content -->
-    <main class="flex-grow relative z-10 pt-32 pb-20">
+    <!-- Main Content Area -->
+    <main class="flex-grow pt-28 pb-12 flex flex-col justify-center">
         
         <!-- Hero Section -->
-        <section class="container mx-auto px-6 min-h-[75vh] flex flex-col items-center justify-center text-center relative">
-            
-            <!-- Floating Badge -->
-            <div class="gsap-hero-badge inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white border border-gray-200 mb-8 shadow-sm">
-                <span class="bg-blue-50 text-rylx-blue text-xs font-bold px-2 py-1 rounded-md uppercase tracking-wider">New</span>
-                <span class="text-sm font-medium text-rylx-textSub">Redefining link management</span>
-            </div>
-
-            <!-- Main Heading -->
-            <h1 class="gsap-hero-title text-5xl md:text-7xl lg:text-[5.5rem] font-extrabold mb-6 tracking-tight leading-[1.1] max-w-5xl mx-auto text-rylx-textMain">
-                Redirect Your Link <br/>
-                <span class="text-gradient inline-block mt-2">Intelligently.</span>
-            </h1>
-            
-            <p class="gsap-hero-subtitle text-lg md:text-xl text-rylx-textSub max-w-2xl mx-auto mb-12 font-normal leading-relaxed">
-                Transform ordinary URLs into powerful assets. RYLX provides custom domains, ultra-low latency redirection, and deep analytical insights for modern teams.
-            </p>
-
-            <!-- Fixed Interactive Waitlist Form Area -->
-            <div class="gsap-hero-form w-full max-w-xl mx-auto relative z-20">
-                <form id="waitlist-form" class="relative group w-full">
-                    <div class="input-wrapper relative rounded-2xl p-2 flex flex-col sm:flex-row gap-2">
-                        <div class="relative flex-grow flex items-center">
-                            <i class="fa-regular fa-envelope absolute left-4 text-gray-400 text-lg"></i>
-                            <input 
-                                type="email" 
-                                id="email-input"
-                                placeholder="Enter your work email" 
-                                required
-                                class="w-full bg-transparent border-none text-rylx-textMain px-12 py-4 focus:outline-none placeholder-gray-400 rounded-xl text-lg font-medium"
-                            >
-                        </div>
-                        <button type="submit" class="btn-primary text-white font-bold py-4 px-8 rounded-xl flex items-center justify-center gap-3 whitespace-nowrap text-lg">
-                            Get Early Access <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
-                        </button>
-                    </div>
-                </form>
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 pt-10 md:pt-20">
+            <div class="text-center max-w-5xl mx-auto opacity-0 animate-slide-up">
                 
-                <!-- Success State Container (Hidden initially) -->
-                <div id="success-state" class="hidden absolute top-0 left-0 w-full h-full">
-                    <div class="w-full h-full rounded-2xl bg-green-50 border border-green-200 flex items-center justify-center gap-3 text-green-700 shadow-sm">
-                        <i class="fa-solid fa-circle-check text-2xl text-green-500"></i>
-                        <span class="text-lg font-semibold">Access granted to waitlist. We'll be in touch.</span>
+                <!-- Co-branding Badge -->
+                <div class="inline-flex items-center justify-center p-1 pr-4 mb-8 rounded-full bg-white border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="bg-slate-100 rounded-full p-1.5 mr-3">
+                        <img src="https://res.cloudinary.com/dpz44zf0z/image/upload/v1760704788/XETA_SOLUTIONS_LOGO_bcsbwh.png" alt="Xeta" class="h-4 w-auto">
                     </div>
+                    <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Introducing the future of link management</span>
                 </div>
 
-                <!-- Fixed Trust Markers (Moved below form with clear spacing) -->
-                <div class="flex items-center justify-center gap-8 mt-8 text-sm font-medium text-rylx-textSub">
-                    <span class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-lg"></i> No credit card</span>
-                    <span class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-lg"></i> Cancel anytime</span>
+                <!-- Headline -->
+                <h1 class="font-heading text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                    <span class="text-slate-900 block mb-2">Shorten. Share. Analyze.</span>
+                    <span class="text-gradient block pb-2">Redirect Your Link With Xeta.</span>
+                </h1>
+                
+                <!-- Subheadline -->
+                <p class="mt-6 text-lg md:text-xl text-slate-600 mb-10 max-w-3xl mx-auto leading-relaxed">
+                    RYLX is a powerful, ad-free URL shortener designed to simplify links, customize your brand identity, track real-time engagement, and grow your audience seamlessly. Built for speed and reliability.
+                </p>
+
+                <!-- Action Area -->
+                <div id="join-waitlist" class="max-w-lg mx-auto relative opacity-0 animate-slide-up delay-200 bg-white p-2 rounded-full shadow-lg border border-slate-100">
+                    <form onsubmit="handleWaitlistSubmit(event)" class="relative flex items-center">
+                        <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
+                            <i class="ph ph-envelope-simple text-brand-blue text-xl"></i>
+                        </div>
+                        <input type="email" id="email-input" required placeholder="Enter your email to reserve your spot..." 
+                            class="waitlist-input block w-full pl-12 pr-36 py-4 rounded-full text-slate-900 placeholder-slate-400 bg-transparent focus:outline-none transition-all sm:text-base font-medium"
+                        >
+                        <button type="submit" id="submit-btn" class="absolute right-1 top-1 bottom-1 px-6 bg-gradient-to-r from-brand-blue to-blue-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/40 transition-all flex items-center group">
+                            <span>Join Waitlist</span>
+                            <i class="ph-bold ph-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </form>
+                    <div id="success-msg" class="hidden absolute -bottom-10 left-0 right-0 text-center text-sm text-green-600 font-medium">
+                        <i class="ph-fill ph-check-circle mr-1"></i> You're on the list! We'll notify you when we launch.
+                    </div>
                 </div>
-            </div>
-            
-            <!-- Clean Scroll Indicator -->
-            <div class="gsap-scroll-indicator absolute bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-gray-400">
-                <span class="text-xs uppercase tracking-[0.2em] font-bold">Discover</span>
-                <i class="fa-solid fa-chevron-down animate-bounce text-sm"></i>
+                
+                <p class="mt-4 text-sm text-slate-500 opacity-0 animate-slide-up delay-300">
+                    Join early to secure premium features in the free tier forever.
+                </p>
+
+                <!-- Trust/Security Badges from poster -->
+                <div class="mt-12 flex justify-center gap-8 text-sm font-semibold text-slate-600 opacity-0 animate-slide-up delay-400">
+                    <div class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-full border border-slate-100"><i class="ph-fill ph-shield-check text-brand-blue text-lg"></i> Secure & Ad-Free</div>
+                    <div class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-full border border-slate-100"><i class="ph-fill ph-lightning text-brand-blue text-lg"></i> Lightning Fast</div>
+                    <div class="flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-full border border-slate-100"><i class="ph-fill ph-chart-polar text-brand-blue text-lg"></i> Real-time Data</div>
+                </div>
             </div>
         </section>
 
-        <!-- Features Showcase -->
-        <section id="features" class="container mx-auto px-6 py-24 relative z-10">
-            
-            <div class="text-center mb-16 gsap-feature-header">
-                <h2 class="text-3xl md:text-5xl font-extrabold mb-4 text-rylx-textMain">Engineered for <span class="text-gradient">Performance</span></h2>
-                <p class="text-rylx-textSub text-lg max-w-2xl mx-auto">Everything you need to manage, track, and optimize your links in one unified, high-speed platform.</p>
+        <!-- Product Preview / Detailed Dashboard Mockup -->
+        <section class="mt-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative opacity-0 animate-slide-up delay-500">
+            <!-- Launching Soon Banner -->
+            <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 z-30">
+                <div class="bg-gradient-to-r from-brand-accent to-brand-blue text-white px-8 py-2 rounded-full shadow-lg font-bold tracking-widest uppercase text-sm border-4 border-[#f8fafc]">
+                    Launching Soon
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div class="relative rounded-2xl md:rounded-[2rem] overflow-hidden mockup-shadow border border-slate-200/50 bg-white animate-float">
                 
-                <!-- Feature 1 -->
-                <div class="feature-card rounded-3xl p-8 gsap-feature-card">
-                    <div class="icon-box w-16 h-16 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center mb-6">
-                        <i class="fa-solid fa-link text-3xl text-rylx-purple"></i>
+                <!-- Browser Header Mock -->
+                <div class="bg-slate-100/80 backdrop-blur-sm border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+                    <div class="flex gap-1.5 w-1/4">
+                        <div class="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
+                        <div class="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
+                        <div class="w-3 h-3 rounded-full bg-[#27c93f]"></div>
                     </div>
-                    <h3 class="text-2xl font-bold mb-3 text-rylx-textMain">Custom Routing</h3>
-                    <p class="text-rylx-textSub leading-relaxed">Create branded links that build trust. Utilize custom domains and precise slug management to maintain brand consistency across all your channels.</p>
+                    <div class="mx-auto bg-white rounded-md px-6 py-1.5 text-xs font-medium text-slate-500 flex items-center gap-2 border border-slate-200 shadow-sm w-1/2 max-w-md justify-center">
+                        <i class="ph-fill ph-lock-key text-slate-400"></i> rylx.in/dashboard
+                    </div>
+                    <div class="w-1/4 flex justify-end">
+                        <img src="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png" alt="RYLX Logo" class="h-5 opacity-50">
+                    </div>
                 </div>
 
-                <!-- Feature 2 -->
-                <div class="feature-card rounded-3xl p-8 gsap-feature-card">
-                    <div class="icon-box w-16 h-16 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mb-6">
-                        <i class="fa-solid fa-chart-pie text-3xl text-rylx-blue"></i>
+                <!-- Dashboard Layout -->
+                <div class="flex min-h-[500px] bg-slate-50">
+                    
+                    <!-- Sidebar Navigation Mock -->
+                    <div class="hidden md:flex flex-col w-64 bg-white border-r border-slate-200 p-6">
+                        <div class="mb-8">
+                            <img src="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png" alt="RYLX" class="h-8">
+                        </div>
+                        
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-3 px-3 py-2.5 bg-brand-blue/10 text-brand-blue rounded-lg font-medium text-sm">
+                                <i class="ph-fill ph-squares-four text-lg"></i> Dashboard
+                            </div>
+                            <div class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-50 rounded-lg font-medium text-sm">
+                                <i class="ph ph-link text-lg"></i> Links
+                            </div>
+                            <div class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-50 rounded-lg font-medium text-sm">
+                                <i class="ph ph-chart-line-up text-lg"></i> Analytics
+                            </div>
+                            <div class="flex items-center gap-3 px-3 py-2.5 text-slate-600 hover:bg-slate-50 rounded-lg font-medium text-sm">
+                                <i class="ph ph-qr-code text-lg"></i> QR Codes
+                            </div>
+                        </div>
+
+                        <div class="mt-auto pt-6 border-t border-slate-200">
+                             <div class="flex items-center gap-3 px-3 py-2 text-slate-600 text-sm">
+                                <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center"><i class="ph-fill ph-user text-slate-400"></i></div>
+                                <div>
+                                    <div class="font-medium text-slate-800">Free User</div>
+                                    <div class="text-xs text-slate-500">OTP Verified</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <h3 class="text-2xl font-bold mb-3 text-rylx-textMain">Deep Analytics</h3>
-                    <p class="text-rylx-textSub leading-relaxed">Understand your audience. Track clicks in real-time, monitor geographic data, device types, and referrers through our intuitive dashboard.</p>
+                    
+                    <!-- Main Dashboard Content -->
+                    <div class="flex-1 p-6 md:p-8 flex flex-col gap-6">
+                        
+                        <!-- Header Row -->
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h2 class="text-xl font-bold text-slate-800">Dashboard</h2>
+                                <p class="text-sm text-slate-500">Welcome back! Here's your link performance.</p>
+                            </div>
+                            <div class="bg-brand-blue text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 shadow-sm shadow-blue-200">
+                                <i class="ph-bold ph-plus"></i> New Link
+                            </div>
+                        </div>
+
+                        <!-- Stats Row -->
+                        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                                <div class="text-sm font-medium text-slate-500 mb-1">Total Links</div>
+                                <div class="text-2xl font-bold text-slate-800">2,543</div>
+                                <i class="ph-fill ph-link absolute -bottom-4 -right-4 text-6xl text-slate-50 opacity-50"></i>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                                <div class="text-sm font-medium text-slate-500 mb-1">Total Clicks</div>
+                                <div class="text-2xl font-bold text-slate-800">89,456</div>
+                                <i class="ph-fill ph-cursor-click absolute -bottom-4 -right-4 text-6xl text-slate-50 opacity-50"></i>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-brand-blue/30 shadow-sm shadow-blue-50 relative overflow-hidden">
+                                <div class="text-sm font-medium text-brand-blue mb-1">Custom Links Active</div>
+                                <div class="text-2xl font-bold text-brand-blue">7 <span class="text-sm text-slate-400 font-normal">/ 7 (Free Limit)</span></div>
+                                <i class="ph-fill ph-star absolute -bottom-4 -right-4 text-6xl text-blue-50 opacity-50"></i>
+                            </div>
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                                <div class="text-sm font-medium text-slate-500 mb-1">QR Codes</div>
+                                <div class="text-2xl font-bold text-slate-800">320</div>
+                                <i class="ph-fill ph-qr-code absolute -bottom-4 -right-4 text-6xl text-slate-50 opacity-50"></i>
+                            </div>
+                        </div>
+
+                        <!-- Graph & Chart Area Mock -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 flex-1">
+                            <!-- Line Chart Mock -->
+                            <div class="lg:col-span-2 bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative flex flex-col">
+                                <div class="flex justify-between items-center mb-6">
+                                    <div class="text-base font-bold text-slate-800">Clicks Overview</div>
+                                    <div class="text-xs font-medium text-brand-blue bg-blue-50 px-2 py-1 rounded">Custom Links Only</div>
+                                </div>
+                                
+                                <!-- CSS Graph representation -->
+                                <div class="flex-grow relative border-l border-b border-slate-200 ml-6 mb-6 flex items-end justify-between px-4 pb-2 mt-4">
+                                    <!-- Y Axis Labels -->
+                                    <div class="absolute -left-8 top-0 text-[10px] text-slate-400">1.5k</div>
+                                    <div class="absolute -left-8 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">750</div>
+                                    <div class="absolute -left-8 bottom-0 text-[10px] text-slate-400">0</div>
+
+                                    <!-- Grid lines -->
+                                    <div class="absolute w-full h-[1px] bg-slate-100 top-0 left-0"></div>
+                                    <div class="absolute w-full h-[1px] bg-slate-100 top-1/2 left-0"></div>
+
+                                    <!-- Data Points & Line -->
+                                    <div class="relative w-full h-full">
+                                        <svg class="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 100 100">
+                                            <!-- Gradient Fill under line -->
+                                            <defs>
+                                                <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                                                    <stop offset="0%" stop-color="#1a56db" stop-opacity="0.2"/>
+                                                    <stop offset="100%" stop-color="#1a56db" stop-opacity="0"/>
+                                                </linearGradient>
+                                            </defs>
+                                            <path d="M 0,80 L 15,40 L 30,60 L 50,20 L 70,50 L 85,30 L 100,10" fill="url(#chartGradient)" />
+                                            <path d="M 0,80 L 15,40 L 30,60 L 50,20 L 70,50 L 85,30 L 100,10" fill="none" stroke="#1a56db" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                            
+                                            <!-- Points -->
+                                            <circle cx="15" cy="40" r="3" fill="#fff" stroke="#1a56db" stroke-width="2" />
+                                            <circle cx="30" cy="60" r="3" fill="#fff" stroke="#1a56db" stroke-width="2" />
+                                            <circle cx="50" cy="20" r="3" fill="#fff" stroke="#1a56db" stroke-width="2" />
+                                            <circle cx="70" cy="50" r="3" fill="#fff" stroke="#1a56db" stroke-width="2" />
+                                            <circle cx="85" cy="30" r="3" fill="#fff" stroke="#1a56db" stroke-width="2" />
+                                            
+                                            <!-- Highlighted Point -->
+                                            <circle cx="50" cy="20" r="4" fill="#1a56db" />
+                                            <circle cx="50" cy="20" r="8" fill="#1a56db" fill-opacity="0.2" class="animate-ping" />
+                                        </svg>
+                                        
+                                        <!-- Tooltip Mock -->
+                                        <div class="absolute left-1/2 top-[10%] -translate-x-1/2 -translate-y-full mb-2 bg-slate-800 text-white text-xs py-1.5 px-3 rounded shadow-lg whitespace-nowrap">
+                                            May 15: <span class="font-bold">1,234 Clicks</span>
+                                            <!-- Triangle pointer -->
+                                            <div class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-800"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- X Axis Labels -->
+                                <div class="flex justify-between px-6 text-[10px] text-slate-400 font-medium">
+                                    <span>May 10</span><span>May 11</span><span>May 12</span><span>May 13</span><span>May 14</span><span>May 15</span><span>May 16</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Progress Bars Mock -->
+                            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+                                <div class="text-base font-bold text-slate-800 mb-6">Top Countries</div>
+                                <div class="space-y-5 flex-1 flex flex-col justify-center">
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1.5"><span class="flex items-center gap-2"><span class="text-lg">🇮🇳</span> India</span><span class="font-bold text-slate-700">45.8%</span></div>
+                                        <div class="w-full bg-slate-100 rounded-full h-2"><div class="bg-brand-blue h-2 rounded-full" style="width: 45.8%"></div></div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1.5"><span class="flex items-center gap-2"><span class="text-lg">🇺🇸</span> United States</span><span class="font-bold text-slate-700">21.3%</span></div>
+                                        <div class="w-full bg-slate-100 rounded-full h-2"><div class="bg-blue-400 h-2 rounded-full" style="width: 21.3%"></div></div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1.5"><span class="flex items-center gap-2"><span class="text-lg">🇮🇩</span> Indonesia</span><span class="font-bold text-slate-700">8.7%</span></div>
+                                        <div class="w-full bg-slate-100 rounded-full h-2"><div class="bg-blue-300 h-2 rounded-full" style="width: 8.7%"></div></div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-sm mb-1.5"><span class="flex items-center gap-2"><span class="text-lg">🇩🇪</span> Germany</span><span class="font-bold text-slate-700">5.6%</span></div>
+                                        <div class="w-full bg-slate-100 rounded-full h-2"><div class="bg-blue-200 h-2 rounded-full" style="width: 5.6%"></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Floating Mini Card Mock (Link Preview) -->
+                <div class="absolute -bottom-6 -left-6 md:bottom-12 md:-left-12 bg-white p-5 rounded-2xl shadow-2xl border border-slate-100 flex items-center gap-5 z-20 w-80 animate-float-delayed">
+                    <div class="bg-brand-blue p-3 rounded-xl shadow-inner">
+                        <img src="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png" alt="R" class="w-8 h-8 object-contain brightness-0 invert">
+                    </div>
+                    <div class="flex-grow">
+                        <div class="text-base font-extrabold text-slate-800 tracking-tight flex items-center gap-1">
+                            rylx.in/<span class="text-brand-blue bg-blue-50 px-1 rounded">XetaLaunch</span>
+                        </div>
+                        <div class="text-xs text-slate-400 truncate w-40 mt-0.5">https://xetatechsolutions.com/very-long-product-launch-url-2024</div>
+                    </div>
+                    <!-- Minimal QR Mock -->
+                    <div class="w-12 h-12 border border-slate-200 rounded-lg flex flex-wrap p-1 gap-[2px] bg-slate-50">
+                        <div class="w-[45%] h-[45%] bg-slate-800 rounded-sm"></div><div class="w-[45%] h-[45%] bg-slate-800 rounded-sm"></div>
+                        <div class="w-[45%] h-[45%] bg-slate-800 rounded-sm"></div><div class="w-[45%] h-[45%] bg-brand-blue border border-brand-blue rounded-sm"></div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Core Functionality Section -->
+        <section class="mt-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="text-center mb-16 max-w-2xl mx-auto">
+                <h2 class="font-heading text-3xl md:text-4xl font-bold text-slate-900 mb-4">Everything you need, nothing you don't.</h2>
+                <p class="text-lg text-slate-600">A clean, ad-free experience designed for professionals. Manage, track, and secure your links with ease.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="glass-card p-8 rounded-2xl group hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-blue-100 text-brand-blue flex items-center justify-center mb-6 group-hover:bg-brand-blue group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-link text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Instant Shortening</h3>
+                    <p class="text-slate-600 leading-relaxed">Convert long, cumbersome URLs into clean, manageable RYLX links instantly. Perfect for sharing on social media or in emails.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="glass-card p-8 rounded-2xl group hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-purple-100 text-brand-accent flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-chart-line-up text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Real-time Analytics</h3>
+                    <p class="text-slate-600 leading-relaxed">Track engagement on your <span class="font-semibold text-brand-accent">customized links</span>. See click counts, geographic data, and referrers to understand your audience.</p>
                 </div>
 
                 <!-- Feature 3 -->
-                <div class="feature-card rounded-3xl p-8 gsap-feature-card">
-                    <div class="icon-box w-16 h-16 rounded-2xl bg-cyan-50 border border-cyan-100 flex items-center justify-center mb-6">
-                        <i class="fa-solid fa-bolt text-3xl text-rylx-cyan"></i>
+                <div class="glass-card p-8 rounded-2xl group hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-blue-100 text-brand-blue flex items-center justify-center mb-6 group-hover:bg-brand-blue group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-qr-code text-3xl"></i>
                     </div>
-                    <h3 class="text-2xl font-bold mb-3 text-rylx-textMain">Edge Velocity</h3>
-                    <p class="text-rylx-textSub leading-relaxed">Deployed on a global edge network. Your redirects happen at the node closest to the user, ensuring near-instantaneous routing with zero latency.</p>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">QR Code Generation</h3>
+                    <p class="text-slate-600 leading-relaxed">Automatically generate scannable QR codes for every shortened link. Bridge the gap between offline materials and online content effortlessly.</p>
                 </div>
 
+                <!-- Feature 4 -->
+                <div class="glass-card p-8 rounded-2xl group hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-purple-100 text-brand-accent flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-lock-key text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Secure Login (OTP)</h3>
+                    <p class="text-slate-600 leading-relaxed">No passwords to remember. Access your dashboard securely using unique OTP verification via your registered Email or Mobile number.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="glass-card p-8 rounded-2xl group hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-blue-100 text-brand-blue flex items-center justify-center mb-6 group-hover:bg-brand-blue group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-pencil-simple text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Custom Back-halfs</h3>
+                    <p class="text-slate-600 leading-relaxed">Build brand trust by customizing the end of your URLs (e.g., rylx.in/YourBrand). Free users get up to 7 custom aliases per month.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="glass-card p-8 rounded-2xl group hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-purple-100 text-brand-accent flex items-center justify-center mb-6 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300">
+                        <i class="ph ph-shield-check text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Admin Controls</h3>
+                    <p class="text-slate-600 leading-relaxed">Robust administrative capabilities to ensure a safe ecosystem. Admins monitor usage, manage premium access, and maintain platform integrity.</p>
+                </div>
             </div>
         </section>
+
+        <!-- User Tiers / Functionality Breakdown -->
+        <section class="mt-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-10">
+            <div class="bg-slate-900 rounded-[2.5rem] p-8 md:p-12 lg:p-16 text-white relative overflow-hidden shadow-2xl">
+                <!-- Background Pattern for Dark Section -->
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#4f46e5 1px, transparent 1px); background-size: 30px 30px;"></div>
+                <div class="absolute -right-20 -top-20 w-96 h-96 bg-brand-blue rounded-full blur-[100px] opacity-30"></div>
+                
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-sm font-medium mb-6">
+                            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span> 100% Ad-Free Guarantee
+                        </div>
+                        <h2 class="font-heading text-4xl md:text-5xl font-bold mb-6">How RYLX Works</h2>
+                        <p class="text-slate-300 text-lg mb-8 leading-relaxed">
+                            RYLX is designed with simplicity and transparency in mind. Whether you are a casual user or need advanced branding, our platform adapts to you.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 border border-white/10">
+                                    <i class="ph-fill ph-user-focus text-2xl text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-1">Standard Users</h4>
+                                    <p class="text-slate-400 text-sm leading-relaxed">Login via OTP. Enjoy <span class="text-white font-semibold">unlimited random links</span>. Customize up to <span class="text-white font-semibold">7 back-halfs per month</span>. Need to edit a custom link? You can modify up to 2 later.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 border border-white/10">
+                                    <i class="ph-fill ph-chart-bar text-2xl text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-1">Smart Analytics</h4>
+                                    <p class="text-slate-400 text-sm leading-relaxed">Analytics are reserved for your <span class="text-white font-semibold">Custom Links</span> to help you track targeted campaigns. Random links remain simple and untracked unless upgraded.</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 border border-white/10">
+                                    <i class="ph-fill ph-crown text-2xl text-yellow-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold mb-1">Premium & Admin Access</h4>
+                                    <p class="text-slate-400 text-sm leading-relaxed">Require more custom links or full analytics across all URLs? Request Premium access. Our Admins oversee platform health and manage access levels.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Visual Representation -->
+                    <div class="relative">
+                        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl relative z-10">
+                            <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-700">
+                                <span class="text-sm font-medium text-slate-400">Free Tier Usage</span>
+                                <span class="text-xs bg-slate-700 px-2 py-1 rounded text-slate-300">Resets Monthly</span>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-medium">Random Links Generated</span>
+                                    <span class="text-green-400 font-bold">Unlimited</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-green-500 to-green-400 h-full w-full opacity-80" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px);"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-medium">Custom Links Created</span>
+                                    <span class="text-white font-bold">3 <span class="text-slate-500">/ 7</span></span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2">
+                                    <div class="bg-brand-blue h-2 rounded-full" style="width: 42%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-medium">Custom Links Edited</span>
+                                    <span class="text-white font-bold">1 <span class="text-slate-500">/ 2</span></span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2">
+                                    <div class="bg-brand-accent h-2 rounded-full" style="width: 50%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Decorative elements behind visual -->
+                        <div class="absolute -right-6 -bottom-6 w-32 h-32 bg-brand-accent rounded-xl rotate-12 opacity-50 z-0 blur-sm"></div>
+                        <div class="absolute -left-6 -top-6 w-24 h-24 bg-brand-blue rounded-full opacity-50 z-0 blur-sm"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Redirect Redirection Info & Xeta Connection -->
+        <section class="max-w-4xl mx-auto px-4 text-center mt-20 mb-20">
+             <div class="inline-flex flex-col items-center justify-center p-10 bg-white shadow-xl shadow-slate-200/50 border border-slate-100 rounded-[2rem] w-full relative overflow-hidden group">
+                 
+                 <!-- Decorative line -->
+                 <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-blue via-brand-accent to-brand-blue"></div>
+
+                 <p class="text-sm text-slate-400 font-bold mb-4 uppercase tracking-widest">Proudly Developed & Powered by</p>
+                 
+                 <a href="https://www.linkedin.com/company/xetatechsolutions" target="_blank" rel="noopener noreferrer" class="hover:scale-105 transition-transform bg-slate-50 p-6 rounded-2xl border border-slate-100 mb-6 group-hover:shadow-md">
+                     <img src="https://res.cloudinary.com/dpz44zf0z/image/upload/v1760704788/XETA_SOLUTIONS_LOGO_bcsbwh.png" alt="Xeta Tech Solutions" class="h-16 md:h-20 w-auto drop-shadow-sm">
+                 </a>
+                 
+                 <h3 class="text-2xl font-bold text-slate-800 mb-4">Building Trust with Every Click</h3>
+                 
+                 <p class="text-slate-600 max-w-2xl text-base leading-relaxed">
+                     At <span class="font-semibold text-slate-800">Xeta Tech Solutions</span>, we believe in transparency. When users click a RYLX link, they are briefly shown a secure redirect screen displaying:
+                 </p>
+                 
+                 <div class="mt-6 bg-slate-100 text-slate-700 px-6 py-3 rounded-lg border border-slate-200 font-medium italic text-lg shadow-inner">
+                     "Redirecting by RYLX - A Product of Xeta Tech Solutions"
+                 </div>
+                 
+                 <p class="mt-6 text-sm text-slate-500">
+                     This ensures your audience knows the link is safe, verifying our brand commitment before routing them to their final destination.
+                 </p>
+             </div>
+        </section>
+
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-gray-200 bg-white relative z-10 mt-auto">
-        <div class="container mx-auto px-6 py-10">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-center md:text-left">
                 
-                <div class="flex flex-col items-center md:items-start gap-2">
-                    <img src="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png" alt="RYLX Logo" class="h-7 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                    <p class="text-gray-400 text-sm font-medium">© <span id="year"></span> RYLX.in. All rights reserved.</p>
+                <!-- Left side -->
+                <div class="flex flex-col items-center md:items-start space-y-4">
+                    <img src="https://res.cloudinary.com/dzuxwvamy/image/upload/v1783506050/rylx_ruh4sp.png" alt="RYLX Logo" class="h-10 w-auto transition-all">
+                    <div class="text-sm text-slate-500 flex flex-col items-center md:items-start gap-1">
+                        <span>A premium URL management platform.</span>
+                        <div class="flex items-center gap-1 mt-2">
+                            Built with <i class="ph-fill ph-heart text-red-500 animate-pulse"></i> by 
+                            <a href="https://www.linkedin.com/company/xetatechsolutions" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-xeta hover:text-brand-blue transition-colors">
+                                Xeta Tech Solutions
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="flex items-center gap-4 text-gray-500 text-sm bg-gray-50 px-4 py-2 rounded-full border border-gray-100">
-                    <span class="uppercase tracking-widest font-bold text-[10px] text-gray-400">A Product By</span>
-                    <!-- Xeta Logo - Professional integration for light theme -->
-                    <a href="#" class="block hover:opacity-80 transition-opacity duration-300" target="_blank" rel="noopener noreferrer">
-                        <!-- Removed invert filter to show dark Xeta logo on light background -->
-                        <img src="https://res.cloudinary.com/dpz44zf0z/image/upload/v1760704788/XETA_SOLUTIONS_LOGO_bcsbwh.png" alt="Xeta Tech Solutions" class="h-5 w-auto">
-                    </a>
+                <!-- Center Website Link -->
+                <div class="flex flex-col items-center space-y-3">
+                     <p class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Official Portal</p>
+                     <a href="https://rylx.in" class="inline-flex items-center justify-center gap-2 px-8 py-3 bg-slate-50 hover:bg-brand-blue hover:text-white border border-slate-200 hover:border-brand-blue transition-all duration-300 rounded-full font-bold text-slate-700 shadow-sm hover:shadow-md group">
+                         <i class="ph ph-globe text-xl group-hover:animate-spin"></i> rylx.in
+                     </a>
+                </div>
+
+                <!-- Right side Socials -->
+                <div class="flex flex-col items-center md:items-end space-y-4">
+                    <span class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Connect With Xeta</span>
+                    <div class="flex space-x-3">
+                        <a href="https://www.linkedin.com/company/xetatechsolutions" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-12 h-12 rounded-full bg-slate-50 border border-slate-200 text-slate-500 hover:text-white hover:bg-[#0a66c2] hover:border-[#0a66c2] transition-all shadow-sm hover:shadow-md hover:-translate-y-1">
+                            <i class="ph-fill ph-linkedin-logo text-2xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/xetatechsolutions?igsh=MWFtaGptMTVxcXh6bg==" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-12 h-12 rounded-full bg-slate-50 border border-slate-200 text-slate-500 hover:text-white hover:bg-gradient-to-tr hover:from-[#fd5949] hover:to-[#d6249f] hover:border-transparent transition-all shadow-sm hover:shadow-md hover:-translate-y-1">
+                            <i class="ph-fill ph-instagram-logo text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="mt-12 text-center border-t border-slate-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-slate-400">
+                    &copy; <span id="year"></span> <span class="font-semibold text-slate-500">Xeta Tech Solutions</span>. All rights reserved.
+                </p>
+                <div class="flex gap-4 text-sm text-slate-400">
+                    <a href="#" class="hover:text-brand-blue transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-brand-blue transition-colors">Terms of Service</a>
                 </div>
             </div>
         </div>
     </footer>
 
+    <!-- Interactive Scripts -->
     <script>
-        // Update Year
+        // Set current year in footer
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // GSAP Animations
-        gsap.registerPlugin(ScrollTrigger);
-
-        // Initial Load Timeline
-        const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-
-        tl.fromTo(".gsap-logo", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 })
-          .fromTo(".gsap-nav", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.6")
-          .fromTo(".gsap-hero-badge", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.4")
-          .fromTo(".gsap-hero-title", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1 }, "-=0.6")
-          .fromTo(".gsap-hero-subtitle", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.7")
-          .fromTo(".gsap-hero-form", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.7")
-          .fromTo(".gsap-scroll-indicator", { opacity: 0 }, { opacity: 1, duration: 1, delay: 0.5 });
-
-        // Scroll Animations for Features
-        gsap.fromTo(".gsap-feature-header", 
-            { y: 40, opacity: 0 },
-            {
-                y: 0, opacity: 1, duration: 1, 
-                scrollTrigger: { trigger: "#features", start: "top 80%" }
-            }
-        );
-
-        gsap.fromTo(".gsap-feature-card", 
-            { y: 50, opacity: 0 },
-            {
-                y: 0, opacity: 1, duration: 0.8, stagger: 0.15,
-                scrollTrigger: { trigger: ".gsap-feature-header", start: "top 60%" }
-            }
-        );
-
-        // Form Submission Logic
-        document.getElementById('waitlist-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const emailInput = document.getElementById('email-input');
-            const email = emailInput.value;
-            const form = this;
-            const successState = document.getElementById('success-state');
-
-            if(email) {
-                const submitBtn = form.querySelector('button');
-                submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-xl"></i>';
-                submitBtn.disabled = true;
-
-                // Simulate API Call
-                setTimeout(() => {
-                    gsap.to(form, {
-                        opacity: 0, scale: 0.95, duration: 0.3, 
-                        onComplete: () => {
-                            form.style.visibility = 'hidden';
-                            successState.classList.remove('hidden');
-                            gsap.fromTo(successState, 
-                                { opacity: 0, scale: 0.95 }, 
-                                { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" }
-                            );
-                        }
-                    });
-                }, 1200);
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+                navbar.style.background = 'rgba(255, 255, 255, 0.85)';
+                navbar.style.backdropFilter = 'blur(16px)';
+                navbar.style.borderBottom = '1px solid rgba(226, 232, 240, 0.8)';
+            } else {
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+                navbar.style.background = 'rgba(255, 255, 255, 0.4)';
+                navbar.style.backdropFilter = 'blur(8px)';
+                navbar.style.borderBottom = '1px solid transparent';
             }
         });
+
+        // Simulate Waitlist Submission
+        function handleWaitlistSubmit(event) {
+            event.preventDefault(); // Prevent page reload
+            
+            const emailInput = document.getElementById('email-input');
+            const submitBtn = document.getElementById('submit-btn');
+            const successMsg = document.getElementById('success-msg');
+            const form = event.target;
+            
+            if(emailInput.value) {
+                // UI changes to show loading/success
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="ph ph-spinner animate-spin text-xl"></i>';
+                emailInput.disabled = true;
+                submitBtn.disabled = true;
+                
+                // Simulate API call delay
+                setTimeout(() => {
+                    form.style.opacity = '0.5';
+                    successMsg.classList.remove('hidden');
+                    successMsg.classList.add('animate-fade-in');
+                    
+                    // Reset button after showing success
+                    submitBtn.innerHTML = '<i class="ph-bold ph-check text-xl"></i>';
+                    submitBtn.classList.remove('bg-gradient-to-r', 'from-brand-blue', 'to-blue-600');
+                    submitBtn.classList.add('bg-green-500');
+                    
+                    console.log(`Waitlist signup registered for: ${emailInput.value}`);
+                }, 1200);
+            }
+        }
     </script>
 </body>
 </html>
