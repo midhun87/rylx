@@ -1,11 +1,60 @@
 
 <html>
-<p>Hello,
+<p>Build a **Student Career & Resume Agent** using **HTML, internal CSS, Vanilla JavaScript, Node.js and OpenRouter API**.
 
-I want to build an agent using open router api, that agent is to analyse my resume, give my skill set & for which roles I was best fit 
-If I give a job role, it should have to give what skill set I have to gain & what changes I have to make in my resume
-If I give a JD It should have to give score for resume & jd, changes to improve 
+### Features
 
-Give me a prompt to build in Antigravity & I also need to upload in git & deploy in vercel</p>
+1. **Profile Upload**
+
+   * Student uploads PDF/DOCX/TXT resume or pastes profile.
+   * AI extracts skills, education, projects, certifications, experience, strengths and weaknesses.
+
+2. **Career Fit**
+
+   * Recommend the student's **top 5 best-fit job roles** with match percentage.
+   * Show matching skills, missing skills and what to learn.
+
+3. **Job Role Checker**
+
+   * Student enters a target role such as `Data Analyst`.
+   * AI determines whether the student is a **Strong Fit / Moderate Fit / Needs Improvement / Poor Fit** and explains why.
+
+4. **JD Analyzer**
+
+   * Student pastes a Job Description.
+   * Compare it with the profile and show:
+
+     * Match percentage
+     * Matching skills
+     * Missing skills
+     * Missing keywords
+     * Experience gaps
+     * What to update in the resume
+
+5. **Resume Improvement**
+
+   * Suggest improvements to the headline, summary, skills, projects and experience.
+   * Never invent skills, experience, certifications or achievements.
+
+### AI Flow
+
+`Upload Profile → Analyze → Find Best Roles → Check Job Fit → Compare JD → Improve Resume`
+
+Use **OpenRouter API** through a secure backend. Keep `OPENROUTER_API_KEY` in `.env` and never expose it in frontend code.
+
+### Deployment
+
+Structure the project so it can be pushed directly to **GitHub** and deployed on **Vercel**.
+
+Create everything only in one file index.html
+
+
+
+Make the UI modern, responsive and student-friendly. Test all features and ensure the project is GitHub + Vercel ready.
+
+And give one demo profile also
+My API KEY :
+
+</p>
 
 </html>
