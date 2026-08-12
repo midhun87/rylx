@@ -1,7 +1,11 @@
-Hello,
+
+<html>
+<p>Hello,
 
 I want to build an agent using open router api, that agent is to analyse my resume, give my skill set & for which roles I was best fit 
 If I give a job role, it should have to give what skill set I have to gain & what changes I have to make in my resume
 If I give a JD It should have to give score for resume & jd, changes to improve 
 
-Give me a prompt to build in Antigravity & I also need to upload in git & deploy in vercel
+Give me a prompt to build in Antigravity & I also need to upload in git & deploy in vercel</p>
+
+</html>
